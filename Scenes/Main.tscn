@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dyj8dasf3uch1"]
+
+[ext_resource type="PackedScene" uid="uid://bemqo0k12arnk" path="res://Scenes/player.tscn" id="1_r150o"]
+[ext_resource type="Script" uid="uid://1fctmkerhvd8" path="res://Scripts/FPSCounter.cs" id="2_idj7w"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_r150o"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_idj7w"]
+sky_material = SubResource("ProceduralSkyMaterial_r150o")
+
+[sub_resource type="Environment" id="Environment_kln2b"]
+background_mode = 2
+sky = SubResource("Sky_idj7w")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_v0iea"]
+size = Vector2(30, 30)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_r150o"]
+data = PackedVector3Array(15, 0, 15, -15, 0, 15, 15, 0, -15, -15, 0, 15, -15, 0, -15, 15, 0, -15)
+
+[node name="Main" type="Node" unique_id=390921564]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=222854137]
+environment = SubResource("Environment_kln2b")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=467727932]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=1729516884 instance=ExtResource("1_r150o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87736964, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1284218953]
+mesh = SubResource("PlaneMesh_v0iea")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=2028813045]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1288876862]
+shape = SubResource("ConcavePolygonShape3D_r150o")
+
+[node name="Label" type="Label" parent="." unique_id=783869588]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("2_idj7w")
